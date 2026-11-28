@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+@theme {
+  --color-alabaster: #F7F4EF;
+  --color-sand: #EAE3D9;
+  --color-espresso: #161311;
+  --color-obsidian: #0F0D0C;
+  --color-champagne: #C5A059;
+  --color-champagneLight: #DEC184;
+  --color-taupe: #7A7168;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Montserrat", sans-serif;
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+:root {
+  --bg-alabaster: #F9F8F3;
+  --text-espresso: #141413;
+  --accent-gold: #B08D57;
+}
+
+/* Стилізація фірмового логотипу без підкладок на світлому та темному фонах */
+.brand-logo-light {
+  height: 76px;
+  width: auto;
+  object-fit: contain;
+  background: transparent !important;
+  mix-blend-mode: multiply;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (min-width: 768px) {
+  .brand-logo-light {
+    height: 108px;
+  }
+  .header-scrolled .brand-logo-light {
+    height: 68px;
+  }
+}
+.header-scrolled .brand-logo-light {
+  height: 56px;
+}
+.group:hover .brand-logo-light {
+  transform: scale(1.06);
+}
+
+.brand-logo-dark {
+  height: 94px;
+  width: auto;
+  object-fit: contain;
+  background: transparent !important;
+  filter: brightness(1.12) contrast(1.08);
+  mix-blend-mode: screen;
+}
+@media (min-width: 768px) {
+  .brand-logo-dark {
+    height: 114px;
+  }
+}
+
+/* Витончений кастомний скролбар */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F4EF;
+}
+::-webkit-scrollbar-thumb {
+  background: #C5A059;
+  border-radius: 99px;
+}
+
+/* Делікатна плівкова зернистість фону */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Кастомний магнітний курсор (тільки на десктопі) */
+@media (pointer: fine) {
+  body.custom-cursor-active {
+    cursor: none;
+  }
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active input,
+  body.custom-cursor-active select,
+  body.custom-cursor-active textarea,
+  body.custom-cursor-active .cursor-interactive {
+    cursor: none !important;
+  }
+}
+
+#custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: #C5A059;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.3s ease,
+    border 0.3s ease,
+    opacity 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #F7F4EF;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+#custom-cursor.cursor-expanded {
+  width: 96px;
+  height: 96px;
+  background-color: rgba(22, 19, 17, 0.92);
+  border: 1px solid #C5A059;
+  backdrop-filter: blur(4px);
+}
+
+/* Плавна поява блоків при скролі */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(38px);
+  transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Стилізація зображень з м'яким зумом та фолбек-градієнтом */
+.editorial-img-wrap {
+  background: linear-gradient(135deg, #EAE3D9 0%, #D6CBB9 100%);
+  overflow: hidden;
+  position: relative;
+}
+.editorial-img-wrap img {
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+}
+.editorial-img-wrap:hover img {
+  transform: scale(1.05);
+}
+
+/* Стилі для інтерактивного слайдера ДО / ПІСЛЯ */
+.ba-container {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+}
+.ba-after-wrapper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-right: 2px solid #C5A059;
+}
+.ba-handle {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  background: #161311;
+  border: 1.5px solid #C5A059;
+  color: #F7F4EF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Елегантне підкреслення для посилань навігації */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 1px;
+  background-color: #C5A059;
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Кінематографічний повільний прояв контенту прелоадера */
+@keyframes preloaderFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.preloader-brand-reveal {
+  animation: preloaderFadeIn 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Повільне каскадне відкриття елементів першого екрана (Hero) */
+.hero-reveal {
+  opacity: 0;
+  transform: translateY(42px);
+  transition: opacity 2.2s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 2.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-reveal.hero-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-photo-reveal {
+  opacity: 0;
+  transform: translateY(48px) scale(0.96);
+  transition: opacity 2.4s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 2.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-photo-reveal.hero-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+

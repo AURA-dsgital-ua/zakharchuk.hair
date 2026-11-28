@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СОФІЯ ЗАХАРЧУК — Експертна колористика & Догляд | Житомир</title>
+    <meta name="description" content="Приватна студія колористики Софії Захарчук у центрі Житомира. AirTouch, HandTouch, Шатуш, Тотал Блонд та реконструкція волосся преміум-класу.">
+    
+    <!-- === ЛОГОТИП (FAVICON) === -->
+    <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1vIEvlPEHEcYEtg-NDQmbHkrqf18zewkm">
+    
+    <!-- Підключення преміальної типографіки: Cormorant Garamond (Editorial) + Montserrat (Geometric UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Налаштування дизайн-токенів Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        alabaster: '#F7F4EF',
+                        sand: '#EAE3D9',
+                        espresso: '#161311',
+                        obsidian: '#0F0D0C',
+                        champagne: '#C5A059',
+                        champagneLight: '#DEC184',
+                        taupe: '#7A7168',
+                    },
+                    fontFamily: {
+                        editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    },
+                    animation: {
+                        'marquee': 'marquee 28s linear infinite',
+                        'spin-slow': 'spin 18s linear infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Глобальні налаштування стилю Editorial Luxury */
+        :root {
+            --bg-alabaster: #F9F8F3;
+            --text-espresso: #141413;
+            --accent-gold: #B08D57;
+        }
+
+        /* Стилізація фірмового логотипу без підкладок на світлому та темному фонах */
+        .brand-logo-light {
+            height: 88px;
+            width: auto;
+            object-fit: contain;
+            background: transparent !important;
+            mix-blend-mode: multiply;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @media (min-width: 768px) {
+            .brand-logo-light {
+                height: 108px;
+            }
+        }
+        .group:hover .brand-logo-light {
+            transform: scale(1.06);
+        }
+        .brand-logo-dark {
+            height: 94px;
+            width: auto;
+            object-fit: contain;
+            background: transparent !important;
+            filter: brightness(1.12) contrast(1.08);
+            mix-blend-mode: screen;
+        }
+        @media (min-width: 768px) {
+            .brand-logo-dark {
+                height: 114px;
+            }
+        }
+
+        /* Витончений кастомний скролбар */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7F4EF;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5A059;
+            border-radius: 99px;
+        }
+
+        /* Делікатна плівкова зернистість фону (Awwwards texture) */
+        .grain-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 90;
+            opacity: 0.032;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Кастомний магнітний курсор (тільки на десктопі) */
+        @media (pointer: fine) {
+            body {
+                cursor: none;
+            }
+            a, button, input, select, textarea, .cursor-interactive {
+                cursor: none !important;
+            }
+        }
+
+        #custom-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: #C5A059;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                        height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                        background-color 0.3s ease,
+                        border 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #F7F4EF;
+            font-size: 9px;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            text-align: center;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        #custom-cursor.cursor-expanded {
+            width: 96px;
+            height: 96px;
+            background-color: rgba(22, 19, 17, 0.92);
+            border: 1px solid #C5A059;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Плавна поява блоків при скролі */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(38px);
+            transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Стилізація зображень з м'яким зумом та фолбек-градієнтом */
+        .editorial-img-wrap {
+            background: linear-gradient(135deg, #EAE3D9 0%, #D6CBB9 100%);
+            overflow: hidden;
+            position: relative;
+        }
+        .editorial-img-wrap img {
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+        }
+        .editorial-img-wrap:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Стилі для інтерактивного слайдера ДО / ПІСЛЯ */
+        .ba-container {
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+            touch-action: pan-y;
+        }
+        .ba-after-wrapper {
+            position: absolute;
+            inset: 0;
+            width: 50%;
+            overflow: hidden;
+            border-right: 2px solid #C5A059;
+        }
+        .ba-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 9999px;
+            background: #161311;
+            border: 1.5px solid #C5A059;
+            color: #F7F4EF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        /* Елегантне підкреслення для посилань навігації */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0%;
+            height: 1px;
+            background-color: #C5A059;
+            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Кінематографічний повільний прояв контенту прелоадера */
+        @keyframes preloaderFadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(24px) scale(0.94);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .preloader-brand-reveal {
+            animation: preloaderFadeIn 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Повільне каскадне відкриття елементів першого екрана (Hero) */
+        .hero-reveal {
+            opacity: 0;
+            transform: translateY(42px);
+            transition: opacity 2.6s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 2.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .hero-reveal.hero-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-photo-reveal {
+            opacity: 0;
+            transform: translateY(48px) scale(0.96);
+            transition: opacity 2.8s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 2.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .hero-photo-reveal.hero-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    </style>
+</head>
+<body class="bg-[#F9F8F3] text-[#141413] selection:bg-champagne selection:text-espresso">
+
+    <!-- Текстурна вуаль -->
+    <div class="grain-overlay"></div>
+
+    <!-- Кастомний курсор (Desktop) -->
+    <div id="custom-cursor" class="hidden md:flex">
+        <span id="cursor-label"></span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PRELOADER (Вступна шторка рівня Awwwards з повільним відкриттям)      -->
+    <!-- ===================================================================== -->
+    <div id="preloader" class="fixed inset-0 z-[100] bg-[#141210] text-alabaster flex flex-col justify-between p-8 md:p-14 transition-all duration-[2800ms] ease-[cubic-bezier(0.22,1,0.36,1)]">
+        <div class="flex justify-between items-center text-[11px] tracking-[0.28em] uppercase text-taupe">
+            <span>ZAKHARCHUK.HAIR</span>
+            <span>Житомир • Україна</span>
+        </div>
+
+        <div class="text-center my-auto flex flex-col items-center preloader-brand-reveal">
+            <!-- === ЛОГОТИП (PRELOADER — ЗБІЛЬШЕНИЙ, БЕЗ БІЛОЇ ПІДКЛАДКИ) === -->
+            <img 
+                src="https://lh3.googleusercontent.com/d/1vIEvlPEHEcYEtg-NDQmbHkrqf18zewkm" 
+                alt="ZAKHARCHUK.HAIR Логотип" 
+                class="h-44 sm:h-52 md:h-64 w-auto object-contain bg-transparent mb-6 brightness-110 contrast-110 mix-blend-screen"
+            >
+            <p class="text-[10px] md:text-xs tracking-[0.35em] uppercase text-champagne mb-3">Haute Coiffure & Color</p>
+            <h2 class="font-editorial text-4xl sm:text-6xl md:text-7xl font-light tracking-wide italic">
+                Софія Захарчук
+            </h2>
+        </div>
+
+        <div class="flex justify-between items-end border-t border-white/10 pt-5">
+            <span class="text-[10px] tracking-[0.25em] uppercase text-taupe">Естетика здорового блонду</span>
+            <div class="font-editorial text-4xl md:text-6xl font-light text-champagne" id="preloader-counter">0%</div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- НАВІГАЦІЙНА ПАНЕЛЬ (Glassmorphism Header)                             -->
+    <!-- ===================================================================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-5 px-6 md:px-12">
+        <div class="max-w-[1440px] mx-auto flex items-center justify-between">
+            <!-- Логотип бренду -->
+            <a href="#top" class="group flex items-center gap-3.5" data-cursor="НА ГОЛОВНУ">
+                <!-- === ЛОГОТИП (HEADER — БЕЗ ПІДКЛАДКИ, ЗБІЛЬШЕНИЙ) === -->
+                <img 
+                    src="https://lh3.googleusercontent.com/d/1vIEvlPEHEcYEtg-NDQmbHkrqf18zewkm" 
+                    alt="ZAKHARCHUK.HAIR" 
+                    class="brand-logo-light"
+                >
+                <div class="flex flex-col">
+                    <span class="font-editorial text-xl sm:text-2xl md:text-[26px] tracking-[0.08em] font-medium leading-none">
+                        ZAKHARCHUK<span class="text-champagne">.</span>HAIR
+                    </span>
+                    <span class="text-[9px] tracking-[0.32em] uppercase text-taupe mt-1">Житомир • Приватна студія</span>
+                </div>
+            </a>
+
+            <!-- Десктопне меню -->
+            <nav class="hidden lg:flex items-center space-x-10 text-[11px] tracking-[0.22em] uppercase font-medium">
+                <a href="#about" class="nav-link hover:text-champagne transition-colors">Філософія</a>
+                <a href="#transformation" class="nav-link hover:text-champagne transition-colors">До / Після</a>
+                <a href="#portfolio" class="nav-link hover:text-champagne transition-colors">Портфоліо</a>
+                <a href="#calculator" class="nav-link hover:text-champagne transition-colors">Калькулятор</a>
+                <a href="#prices" class="nav-link hover:text-champagne transition-colors">Прайс 2026</a>
+                <a href="#studio" class="nav-link hover:text-champagne transition-colors">Студія</a>
+            </nav>
+
+            <!-- Кнопка швидкого запису + мобільний бургер -->
+            <div class="flex items-center space-x-4">
+                <button onclick="openBookingModal()" data-cursor="ЗАПИСАТИСЬ"
+                    class="hidden sm:inline-flex items-center gap-3 px-6 py-3 rounded-full bg-espresso text-alabaster text-[11px] tracking-[0.2em] uppercase hover:bg-champagne hover:text-espresso transition-all duration-300 shadow-lg shadow-espresso/10">
+                    <span class="w-1.5 h-1.5 rounded-full bg-champagne animate-pulse"></span>
+                    <span>Записатись</span>
+                </button>
+
+                <!-- Кнопка мобільного меню -->
+                <button id="mobile-menu-btn" aria-label="Меню" class="lg:hidden p-3 rounded-full border border-espresso/15 text-espresso hover:border-champagne transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 8h16M4 16h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Повноекранне мобільне меню -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-espresso text-alabaster flex flex-col justify-between p-8 translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] lg:hidden">
+        <div class="flex justify-between items-center">
+            <div class="flex items-center gap-3.5">
+                <!-- === ЛОГОТИП (MOBILE MENU — БЕЗ БІЛОЇ ПІДКЛАДКИ, ЗБІЛЬШЕНИЙ) === -->
+                <img 
+                    src="https://lh3.googleusercontent.com/d/1vIEvlPEHEcYEtg-NDQmbHkrqf18zewkm" 
+                    alt="ZAKHARCHUK.HAIR" 
+                    class="brand-logo-dark h-24 w-auto bg-transparent"
+                >
+                <span class="font-editorial text-2xl tracking-wider">ZAKHARCHUK<span class="text-champagne">.</span>HAIR</span>
+            </div>
+            <button id="close-mobile-menu" type="button" aria-label="Закрити меню" class="p-3 rounded-full border border-white/15 text-alabaster">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <nav class="flex flex-col space-y-5 font-editorial text-3xl sm:text-4xl font-light">
+            <a href="#about" class="mobile-nav-link py-1 hover:text-champagne transition-colors">01. Філософія майстра</a>
+            <a href="#transformation" class="mobile-nav-link py-1 hover:text-champagne transition-colors">02. До та Після</a>
+            <a href="#portfolio" class="mobile-nav-link py-1 hover:text-champagne transition-colors">03. Колекція робіт</a>
+            <a href="#calculator" class="mobile-nav-link py-1 hover:text-champagne transition-colors">04. Розрахунок вартості</a>
+            <a href="#prices" class="mobile-nav-link py-1 hover:text-champagne transition-colors">05. Актуальний прайс</a>
+            <a href="#studio" class="mobile-nav-link py-1 hover:text-champagne transition-colors">06. Локація в Житомирі</a>
+        </nav>
+            <!-- Кнопка швидкого запису (для мобільних та десктопних пристроїв) -->
+            <div class="flex items-center">
+                <button type="button" onclick="openBookingModal()" data-cursor="ЗАПИСАТИСЬ"
+                    class="inline-flex items-center gap-2 sm:gap-3 px-4 py-2.5 sm:px-6 sm:py-3 rounded-full bg-espresso text-alabaster text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.2em] uppercase hover:bg-champagne hover:text-espresso transition-all duration-300 shadow-lg shadow-espresso/10">
+                    <span class="w-1.5 h-1.5 rounded-full bg-champagne animate-pulse"></span>
+                    <span class="sm:hidden">Запис</span>
+                    <span class="hidden sm:inline">Записатись</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- HERO SECTION (Перший екран — обкладинка Vogue)                        -->
+    <!-- ===================================================================== -->
+    <section id="top" class="relative min-h-screen pt-28 pb-14 px-6 md:px-12 flex flex-col justify-between overflow-hidden">
+        <!-- Декоративний фоновий ореол -->
+        <div class="absolute top-1/4 -right-32 w-[480px] h-[480px] rounded-full bg-champagne/10 blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-[1440px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center my-auto">
+            
+            <!-- Ліва колонка: Головний заголовок -->
+            <div class="lg:col-span-7 z-10 pt-4 lg:pt-0">
+                <div class="hero-reveal inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-espresso/15 bg-white/40 backdrop-blur-sm mb-6" style="transition-delay: 0.15s;">
+                    <span class="w-2 h-2 rounded-full bg-champagne"></span>
+                    <span class="text-[10px] tracking-[0.26em] uppercase font-medium text-espresso/80">
+                        Топ-колорист Житомира • Приватний прийом 1-на-1
+                    </span>
+                </div>
+
+                <h1 class="hero-reveal font-editorial text-5xl sm:text-7xl xl:text-[88px] font-light leading-[0.96] tracking-[-0.02em] text-espresso mb-7" style="transition-delay: 0.45s;">
+                    Мистецтво <br>
+                    <span class="italic font-normal text-champagne">дорогого блонду</span> <br>
+                    та шовку волосся
+                </h1>
+
+                <p class="hero-reveal text-sm sm:text-base text-taupe font-light leading-relaxed max-w-xl mb-9" style="transition-delay: 0.75s;">
+                    Я — <strong class="font-medium text-espresso">Софія Захарчук</strong>. Створюю бездоганні, плавні переходи кольору в техніках <span class="text-espresso">AirTouch, HandTouch та Шатуш</span>, які відростають непомітно до 8 місяців і зберігають дзеркальну якість кожного пасма.
+                </p>
+
+                <div class="hero-reveal flex flex-wrap items-center gap-4 sm:gap-6" style="transition-delay: 1.05s;">
+                    <button onclick="openBookingModal()" data-cursor="ЗАПИСАТИСЬ"
+                        class="px-8 py-4 rounded-full bg-espresso text-alabaster text-xs tracking-[0.22em] uppercase font-medium hover:bg-champagne hover:text-espresso transition-all duration-300 shadow-xl shadow-espresso/15">
+                        Забронювати візит
+                    </button>
+                    <a href="#calculator" data-cursor="РОЗРАХУНОК"
+                        class="px-7 py-4 rounded-full border border-espresso/25 text-espresso text-xs tracking-[0.22em] uppercase font-medium hover:border-espresso hover:bg-espresso/5 transition-all duration-300">
+                        Розрахувати вартість
+                    </a>
+                </div>
+
+                <!-- Ключові цифри довіри -->
+                <div class="hero-reveal grid grid-cols-3 gap-6 max-w-lg mt-12 pt-8 border-t border-espresso/10" style="transition-delay: 1.35s;">
+                    <div>
+                        <p class="font-editorial text-3xl sm:text-4xl font-normal text-espresso">7+ років</p>
+                        <p class="text-[10px] tracking-[0.18em] uppercase text-taupe mt-1">Досвіду в колористиці</p>
+                    </div>
+                    <div>
+                        <p class="font-editorial text-3xl sm:text-4xl font-normal text-espresso">940+</p>
+                        <p class="text-[10px] tracking-[0.18em] uppercase text-taupe mt-1">Задоволених клієнток</p>
+                    </div>
+                    <div>
+                        <p class="font-editorial text-3xl sm:text-4xl font-normal text-champagne">100%</p>
+                        <p class="text-[10px] tracking-[0.18em] uppercase text-taupe mt-1">Захист K18 & Olaplex</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Права колонка: Головне Editorial Фото -->
+            <div class="lg:col-span-5 relative hero-photo-reveal" style="transition-delay: 0.6s;">
+                <div class="relative mx-auto max-w-md lg:max-w-none">
+                    <!-- Рамка-акцент -->
+                    <div class="absolute -inset-3 rounded-[2rem] border border-champagne/40 translate-x-3 translate-y-3 pointer-events-none hidden sm:block"></div>
+                    
+                    <div class="editorial-img-wrap rounded-[2rem] aspect-[3/4] shadow-2xl shadow-espresso/20" data-cursor="КОЛЕКЦІЯ">
+                        <!-- === ФОТО 1: SIGNATURE LOOK 2026 (ГОЛОВНИЙ ПОРТРЕТ / ОБКЛАДИНКА HERO) === -->
+                        <img 
+                            src="https://lh3.googleusercontent.com/d/1NrPLy_48Y-kTNnCzmL-NPP4yfAlLuc3q" 
+                            alt="Signature Look 2026 — Розкішне фарбування блонд від Софії Захарчук у Житомирі"
+                            class="w-full h-full object-cover object-center"
+                        >
+                        <!-- Нижній градієнт та підпис на фото -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between text-alabaster">
+                            <div>
+                                <p class="text-[10px] tracking-[0.25em] uppercase text-champagneLight">Signature Look 2026</p>
+                                <p class="font-editorial text-2xl italic">Перлинний AirTouch + K18</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-[10px] tracking-widest uppercase">
+                                Житомир
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Плаваючий бейдж поруч із фото -->
+                    <div class="hidden sm:flex items-center gap-3 absolute -left-10 top-12 bg-alabaster/95 backdrop-blur-md border border-espresso/10 px-5 py-3.5 rounded-2xl shadow-xl">
+                        <div class="w-10 h-10 rounded-full bg-champagne/20 flex items-center justify-center text-champagne">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-espresso">Без конвеєра</p>
+                            <p class="text-[11px] text-taupe">Увага тільки вам</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- КІНЕТИЧНИЙ БІЖУЧИЙ РЯДОК (Marquee Ticker)                             -->
+    <!-- ===================================================================== -->
+    <div class="bg-espresso text-alabaster py-4 border-y border-champagne/25 overflow-hidden select-none">
+        <div class="flex whitespace-nowrap animate-marquee">
+            <div class="flex items-center space-x-8 mx-4 text-xs tracking-[0.32em] uppercase font-light">
+                <span>AIRTOUCH</span>
+                <span class="text-champagne">✦</span>
+                <span>HANDTOUCH</span>
+                <span class="text-champagne">✦</span>
+                <span>SHATUSH & BALAYAGE</span>
+                <span class="text-champagne">✦</span>
+                <span>БЛОНД БЕЗ ЖОВТИЗНИ</span>
+                <span class="text-champagne">✦</span>
+                <span>ЖИТОМИР</span>
+                <span class="text-champagne">✦</span>
+                <span>РЕКОНСТРУКЦІЯ K18 & OLAPLEX</span>
+                <span class="text-champagne">✦</span>
+                <span>WELLA ILLUMINA • REDKEN SHADES EQ</span>
+                <span class="text-champagne">✦</span>
+            </div>
+            <!-- Дублювання для безшовної анімації -->
+            <div class="flex items-center space-x-8 mx-4 text-xs tracking-[0.32em] uppercase font-light">
+                <span>AIRTOUCH</span>
+                <span class="text-champagne">✦</span>
+                <span>HANDTOUCH</span>
+                <span class="text-champagne">✦</span>
+                <span>SHATUSH & BALAYAGE</span>
+                <span class="text-champagne">✦</span>
+                <span>БЛОНД БЕЗ ЖОВТИЗНИ</span>
+                <span class="text-champagne">✦</span>
+                <span>ЖИТОМИР</span>
+                <span class="text-champagne">✦</span>
+                <span>РЕКОНСТРУКЦІЯ K18 & OLAPLEX</span>
+                <span class="text-champagne">✦</span>
+                <span>WELLA ILLUMINA • REDKEN SHADES EQ</span>
+                <span class="text-champagne">✦</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- СЕКЦІЯ ПРО МАЙСТРА / ФІЛОСОФІЯ                                        -->
+    <!-- ===================================================================== -->
+    <section id="about" class="scroll-mt-24 py-24 md:py-32 px-6 md:px-12 max-w-[1440px] mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            
+            <!-- Фото майстра -->
+            <div class="lg:col-span-5 reveal-up">
+                <div class="editorial-img-wrap rounded-[2rem] aspect-[4/5] shadow-xl">
+                    <!-- === ФОТО 2: ФІЛОСОФІЯ РОБОТИ (ПОРТРЕТ МАЙСТРА КОЛОРИСТА СОФІЇ ЗАХАРЧУК) === -->
+                    <img 
+                        src="https://lh3.googleusercontent.com/d/1FYwFvx5-5JBVzSnDGxXFwXdIfWTj5-7m" 
+                        alt="Софія Захарчук — приватний колорист парикмахер у Житомирі"
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+            </div>
+
+            <!-- Текстовий блок -->
+            <div class="lg:col-span-7 reveal-up">
+                <p class="text-[11px] tracking-[0.3em] uppercase text-champagne font-medium mb-4">
+                    01 / Філософія роботи
+                </p>
+                <h2 class="font-editorial text-4xl sm:text-5xl md:text-6xl font-light leading-[1.08] mb-8">
+                    Фарбування, після якого волосся виглядає <span class="italic text-champagne">краще, ніж до нього</span>
+                </h2>
+
+                <div class="space-y-5 text-taupe font-light text-sm sm:text-base leading-relaxed mb-10">
+                    <p>
+                        Більшість дівчат бояться освітлення через ризик отримати сухі кінчики або жовтий підтон за два тижні. Моя головна спеціалізація — <strong class="font-medium text-espresso">інтелектуальна колористика</strong>, де на першому місці стоїть цілісність дисульфідних зв’язків волосся.
+                    </p>
+                    <p>
+                        Перед кожним фарбуванням я проводжу діагностику структури полотна, підбираю індивідуальний коктейль амінокислот та працюю виключно на люксових барвниках <span class="text-espresso">Redken Shades EQ, Wella Illumina Color та Schwarzkopf Igora Vibrance</span>.
+                    </p>
+                </div>
+
+                <!-- 3 стовпи якості -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-espresso/10">
+                    <div class="p-5 rounded-2xl bg-sand/50">
+                        <span class="font-editorial text-2xl text-champagne italic">01.</span>
+                        <h3 class="text-xs tracking-[0.16em] uppercase font-semibold mt-2 mb-2">Плавне відростання</h3>
+                        <p class="text-xs text-taupe leading-relaxed">Жодних різких меж біля кореня — корекція потрібна лише раз на 5–8 місяців.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-sand/50">
+                        <span class="font-editorial text-2xl text-champagne italic">02.</span>
+                        <h3 class="text-xs tracking-[0.16em] uppercase font-semibold mt-2 mb-2">Точний прогноз</h3>
+                        <p class="text-xs text-taupe leading-relaxed">Ви знаєте фінальну вартість та відтінок ще до початку нанесення суміші.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-sand/50">
+                        <span class="font-editorial text-2xl text-champagne italic">03.</span>
+                        <h3 class="text-xs tracking-[0.16em] uppercase font-semibold mt-2 mb-2">Приватний комфорт</h3>
+                        <p class="text-xs text-taupe leading-relaxed">Затишна студія в Житомирі, запашна кава, тиша та жодного поспіху.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ІНТЕРАКТИВНИЙ СЛАЙДЕР ДО / ПІСЛЯ (Before & After Comparison)          -->
+    <!-- ===================================================================== -->
+    <section id="transformation" class="scroll-mt-24 py-24 bg-espresso text-alabaster px-6 md:px-12">
+        <div class="max-w-[1440px] mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal-up">
+                <div>
+                    <p class="text-[11px] tracking-[0.3em] uppercase text-champagne mb-3">02 / Реальний кейс перевтілення</p>
+                    <h2 class="font-editorial text-4xl sm:text-5xl md:text-6xl font-light leading-tight">
+                        Магія чистого <span class="italic text-champagne">AirTouch</span>
+                    </h2>
+                </div>
+                <p class="text-xs sm:text-sm text-taupe max-w-md font-light leading-relaxed">
+                    Потягніть повзунок вліво або вправо, щоб побачити виправлення невдалого домашнього фарбування з теплим рудим пігментом у чистий, сяючий перлинний блонд.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal-up">
+                <!-- Інтерактивний контейнер порівняння -->
+                <div class="lg:col-span-8">
+                    <div id="ba-slider" class="ba-container rounded-[2rem] aspect-[4/3] sm:aspect-[16/10] w-full shadow-2xl border border-white/10 cursor-ew-resize" data-cursor="ТЯГНІТЬ">
+                        
+                        <!-- Зображення ПІСЛЯ (Нижній шар, 100% ширини) -->
+                        <!-- === ФОТО 3: СЛАЙДЕР "ПІСЛЯ" (Чистий холодний перлинний блонд AirTouch) === -->
+                        <img 
+                            src="https://lh3.googleusercontent.com/d/1n2eVibsfJ5PcBdzUaduKDDzQNugIWbG4" 
+                            alt="Результат після фарбування AirTouch"
+                            class="w-full h-full object-cover object-center"
+                            draggable="false"
+                        >
+                        <span class="absolute top-5 right-5 z-10 px-4 py-1.5 rounded-full bg-espresso/80 backdrop-blur-md border border-champagne/40 text-[10px] tracking-[0.22em] uppercase text-champagne">
+                            Після • AirTouch + Redken
+                        </span>
+
+                        <!-- Зображення ДО (Верхній шар, обрізається по ширині) -->
+                        <div id="ba-before-wrap" class="ba-after-wrapper">
+                            <!-- === ФОТО 4: СЛАЙДЕР "ДО" (Волосся до корекції кольору) === -->
+                            <img 
+                                id="ba-before-img"
+                                src="https://lh3.googleusercontent.com/d/1e89LQs9-5-kvLmLBx1vDcumqSkDuTN9u" 
+                                alt="Волосся до корекції кольору"
+                                class="h-full max-w-none object-cover object-center"
+                                draggable="false"
+                            >
+                            <span class="absolute top-5 left-5 z-10 px-4 py-1.5 rounded-full bg-espresso/80 backdrop-blur-md border border-white/15 text-[10px] tracking-[0.22em] uppercase text-alabaster/80">
+                                До • До корекції кольору
+                            </span>
+                        </div>
+
+                        <!-- Ручка перетягування -->
+                        <div id="ba-handle" class="ba-handle">
+                            <svg class="w-5 h-5 text-champagne" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 9l-4 3 4 3m8-6l4 3-4 3"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Картка деталей кейсу -->
+                <div class="lg:col-span-4 bg-white/[0.03] border border-white/10 rounded-[2rem] p-7 sm:p-9">
+                    <span class="text-[10px] tracking-[0.25em] uppercase text-champagne">Деталі протоколу</span>
+                    <h3 class="font-editorial text-3xl font-light mt-2 mb-6">Вихід із теплого побутового барвника</h3>
+                    
+                    <ul class="space-y-4 text-xs sm:text-sm border-y border-white/10 py-6 mb-6">
+                        <li class="flex justify-between">
+                            <span class="text-taupe">Техніка:</span>
+                            <span class="text-alabaster font-medium">AirTouch 30% видуву</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span class="text-taupe">Тонування:</span>
+                            <span class="text-alabaster font-medium">Redken Shades EQ 09V + 09P</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span class="text-taupe">Захист полотна:</span>
+                            <span class="text-alabaster font-medium">Молекулярний спрей K18</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span class="text-taupe">Час роботи:</span>
+                            <span class="text-alabaster font-medium">5 годин 20 хвилин</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span class="text-taupe">Вартість кейсу:</span>
+                            <span class="text-champagne font-semibold">5 400 ₴</span>
+                        </li>
+                    </ul>
+
+                    <button onclick="openBookingModal('Консультація за кейсом AirTouch (як у прикладі До/Після)')" 
+                        class="w-full py-4 rounded-full bg-champagne text-espresso text-xs font-medium tracking-[0.2em] uppercase hover:bg-champagneLight transition-colors">
+                        Хочу такий результат
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ПОРТФОЛІО / EDITORIAL LOOKBOOK З ФІЛЬТРАМИ ТА LIGHTBOX                -->
+    <!-- ===================================================================== -->
+    <section id="portfolio" class="scroll-mt-24 py-24 md:py-32 px-6 md:px-12 max-w-[1440px] mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-8 reveal-up">
+            <div>
+                <p class="text-[11px] tracking-[0.3em] uppercase text-champagne font-medium mb-3">03 / Колекція робіт</p>
+                <h2 class="font-editorial text-4xl sm:text-5xl md:text-6xl font-light leading-tight">
+                    Обрані роботи <span class="italic">студії</span>
+                </h2>
+            </div>
+
+            <!-- Фільтри категорій -->
+            <div class="flex flex-wrap gap-2.5" id="portfolio-filters">
+                <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-[11px] tracking-[0.18em] uppercase bg-espresso text-alabaster transition-all">
+                    Усі роботи
+                </button>
+                <button data-filter="airtouch" class="filter-btn px-5 py-2.5 rounded-full text-[11px] tracking-[0.18em] uppercase border border-espresso/20 text-espresso hover:border-espresso transition-all">
+                    AirTouch
+                </button>
+                <button data-filter="total-blonde" class="filter-btn px-5 py-2.5 rounded-full text-[11px] tracking-[0.18em] uppercase border border-espresso/20 text-espresso hover:border-espresso transition-all">
+                    Тотал Блонд
+                </button>
+                <button data-filter="brunette" class="filter-btn px-5 py-2.5 rounded-full text-[11px] tracking-[0.18em] uppercase border border-espresso/20 text-espresso hover:border-espresso transition-all">
+                    Контуринг & Брюнет
+                </button>
+                <button data-filter="care" class="filter-btn px-5 py-2.5 rounded-full text-[11px] tracking-[0.18em] uppercase border border-espresso/20 text-espresso hover:border-espresso transition-all">
+                    Реконструкція
+                </button>
+            </div>
+        </div>
+
+        <!-- Асиметрична галерея робіт (6 карток) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
+            
+            <!-- Картка 1 -->
+            <article class="portfolio-item group reveal-up cursor-interactive" data-category="airtouch" data-cursor="ДИВИТИСЬ"
+                onclick="openLightbox(0)">
+                <div class="editorial-img-wrap rounded-[1.75rem] aspect-[3/4] mb-4">
+                    <!-- === ФОТО 5: ПОРТФОЛІО №1 — AIRTOUCH (AirTouch.png) === -->
+                    <img 
+                        src="https://lh3.googleusercontent.com/d/1QCykXzMy1VRkYYFtW4xV5WcnMIZy8022" 
+                        alt="Холодний перлинний AirTouch на довге волосся"
+                        class="w-full h-full object-cover"
+                    >
+                    <div class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-alabaster/90 backdrop-blur-sm text-[10px] tracking-[0.2em] uppercase text-espresso">
+                        AirTouch
+                    </div>
+                </div>
+                <div class="flex justify-between items-start px-1">
+                    <div>
+                        <h3 class="font-editorial text-2xl font-normal group-hover:text-champagne transition-colors">Nordic Pearl AirTouch</h3>
+                        <p class="text-xs text-taupe mt-0.5">М’яка розтяжка від натурального кореня • 5 год</p>
+                    </div>
+                    <span class="text-xs font-medium tracking-wider text-espresso">5 200 ₴</span>
+                </div>
+            </article>
+
+            <!-- Картка 2 -->
+            <article class="portfolio-item group reveal-up cursor-interactive lg:mt-10" data-category="total-blonde" data-cursor="ДИВИТИСЬ"
+                onclick="openLightbox(1)">
+                <div class="editorial-img-wrap rounded-[1.75rem] aspect-[3/4] mb-4">
+                    <!-- === ФОТО 6: ПОРТФОЛІО №2 — ВЕРШКОВИЙ ТОТАЛ БЛОНД (Creamy Silk Total Blonde) === -->
+                    <img 
+                        src="https://lh3.googleusercontent.com/d/1NKscyLTHckKN6hmriIiW6vESDGFKa3u-" 
+                        alt="Вершковий Тотал Блонд з реконструкцією K18"
+                        class="w-full h-full object-cover"
+                    >
+                    <div class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-alabaster/90 backdrop-blur-sm text-[10px] tracking-[0.2em] uppercase text-espresso">
+                        Тотал Блонд
+                    </div>
+                </div>
+                <div class="flex justify-between items-start px-1">
+                    <div>
+                        <h3 class="font-editorial text-2xl font-normal group-hover:text-champagne transition-colors">Creamy Silk Total Blonde</h3>
+                        <p class="text-xs text-taupe mt-0.5">Освітлення кореня + глянець Wella Illumina • 3.5 год</p>
+                    </div>
+                    <span class="text-xs font-medium tracking-wider text-espresso">3 900 ₴</span>
+                </div>
+            </article>
+
+            <!-- Картка 3 -->
+            <article class="portfolio-item group reveal-up cursor-interactive" data-category="brunette" data-cursor="ДИВИТИСЬ"
+                onclick="openLightbox(2)">
+                <div class="editorial-img-wrap rounded-[1.75rem] aspect-[3/4] mb-4">
+                    <!-- === ФОТО 7: ПОРТФОЛІО №3 — КОНТУРИНГ & БРЮНЕТ #1 (Контуринг & Брюнет .png) === -->
+                    <img 
+                        src="https://lh3.googleusercontent.com/d/15ZyPM40-wrOBebFTCdPiKn05od-rpczU" 
+                        alt="Карамельний контуринг та сонячні відблиски"
+                        class="w-full h-full object-cover"
+                    >
+                    <div class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-alabaster/90 backdrop-blur-sm text-[10px] tracking-[0.2em] uppercase text-espresso">
+                        Контуринг & Брюнет
+                    </div>
+                </div>
+                <div class="flex justify-between items-start px-1">
+                    <div>
+                        <h3 class="font-editorial text-2xl font-normal group-hover:text-champagne transition-colors">Espresso & Caramel Glaze</h3>
+                        <p class="text-xs text-taupe mt-0.5">Делікатний контуринг біля обличчя • 2.5 год</p>
+                    </div>
+                    <span class="text-xs font-medium tracking-wider text-espresso">2 900 ₴</span>
+                </div>
+            </article>
+
+            <!-- Картка 4 -->
+            <article class="portfolio-item group reveal-up cursor-interactive" data-category="airtouch" data-cursor="ДИВИТИСЬ"
+                onclick="openLightbox(3)">
+                <div class="editorial-img-wrap rounded-[1.75rem] aspect-[3/4] mb-4">
+                    <!-- === ФОТО 8: ПОРТФОЛІО №4 — ШАТУШ / AIRTOUCH (Шатуш / AirTouch.jpg) === -->
+                    <img 
+                        src="https://lh3.googleusercontent.com/d/1-o8vT5wOOMpuPHOACqS3I-C5gZ_Fm3uG" 
+                        alt="Пісочний шатуш з ефектом вигорілого на сонці волосся"
+                        class="w-full h-full object-cover"
+                    >
+                    <div class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-alabaster/90 backdrop-blur-sm text-[10px] tracking-[0.2em] uppercase text-espresso">
+                        Шатуш / AirTouch
+                    </div>
+                </div>
+                <div class="flex justify-between items-start px-1">
+                    <div>
+                        <h3 class="font-editorial text-2xl font-normal group-hover:text-champagne transition-colors">Champagne Sand Shatush</h3>
+                        <p class="text-xs text-taupe mt-0.5">Ефект природного вигорання пасм • 4.5 год</p>
+                    </div>
+                    <span class="text-xs font-medium tracking-wider text-espresso">4 600 ₴</span>
+                </div>
+            </article>
+
+            <!-- Картка 5 -->
+            <article class="portfolio-item group reveal-up cursor-interactive lg:mt-10" data-category="care" data-cursor="ДИВИТИСЬ"
+                onclick="openLightbox(4)">
+                <div class="editorial-img-wrap rounded-[1.75rem] aspect-[3/4] mb-4">
+                    <!-- === ФОТО 9: ПОРТФОЛІО №5 — РЕКОНСТРУКЦІЯ (Реконструкція.png) === -->
+                    <img 
+                        src="https://lh3.googleusercontent.com/d/12O1PegSo11IpUfPR1wsM0zbE7LbR_8RR" 
+                        alt="Глибока реконструкція волосся Tokio Inkarami у Житомирі"
+                        class="w-full h-full object-cover"
+                    >
+                    <div class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-alabaster/90 backdrop-blur-sm text-[10px] tracking-[0.2em] uppercase text-espresso">
+                        Реконструкція
+                    </div>
+                </div>
+                <div class="flex justify-between items-start px-1">
+                    <div>
+                        <h3 class="font-editorial text-2xl font-normal group-hover:text-champagne transition-colors">Liquid Glass Tokio Inkarami</h3>
+                        <p class="text-xs text-taupe mt-0.5">5-етапне японське відновлення + укладка • 1.5 год</p>
+                    </div>
+                    <span class="text-xs font-medium tracking-wider text-espresso">2 100 ₴</span>
+                </div>
+            </article>
+
+            <!-- Картка 6 -->
+            <article class="portfolio-item group reveal-up cursor-interactive" data-category="brunette" data-cursor="ДИВИТИСЬ"
+                onclick="openLightbox(5)">
+                <div class="editorial-img-wrap rounded-[1.75rem] aspect-[3/4] mb-4">
+                    <!-- === ФОТО 10: ПОРТФОЛІО №6 — КОНТУРИНГ & БРЮНЕТ #2 (Контуринг & Брюнет.png) === -->
+                    <img 
+                        src="https://lh3.googleusercontent.com/d/1Qcv1hl7CjutPMVakBn_HxM47ek9Dl3g2" 
+                        alt="Глибокий шоколадний глянець та камуфляж сивини"
+                        class="w-full h-full object-cover"
+                    >
+                    <div class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-alabaster/90 backdrop-blur-sm text-[10px] tracking-[0.2em] uppercase text-espresso">
+                        Контуринг & Брюнет
+                    </div>
+                </div>
+                <div class="flex justify-between items-start px-1">
+                    <div>
+                        <h3 class="font-editorial text-2xl font-normal group-hover:text-champagne transition-colors">Velvet Mocha Glossing</h3>
+                        <p class="text-xs text-taupe mt-0.5">Глибокий глянець без затемнення кінців • 2 год</p>
+                    </div>
+                    <span class="text-xs font-medium tracking-wider text-espresso">2 400 ₴</span>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ІНТЕРАКТИВНИЙ КАЛЬКУЛЯТОР ВАРТОСТІ ТА ЧАСУ (Smart Estimator)          -->
+    <!-- ===================================================================== -->
+    <section id="calculator" class="scroll-mt-24 py-24 px-6 md:px-12 bg-sand/70 border-y border-espresso/10">
+        <div class="max-w-[1320px] mx-auto reveal-up">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <p class="text-[11px] tracking-[0.3em] uppercase text-champagne font-medium mb-3">04 / Прозорий розрахунок</p>
+                <h2 class="font-editorial text-4xl sm:text-5xl md:text-6xl font-light leading-tight mb-4">
+                    Дізнайтесь вартість та час <span class="italic">вашого візиту</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-taupe font-light">
+                    Оберіть параметри вашого волосся — система розрахує орієнтовний бюджет у гривнях (включаючи матеріали, тонування та захист K18).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch bg-alabaster rounded-[2.25rem] p-6 sm:p-10 md:p-12 shadow-xl shadow-espresso/5 border border-espresso/10">
+                
+                <!-- Ліва частина: Вибір опцій -->
+                <div class="lg:col-span-7 space-y-8">
+                    
+                    <!-- Крок 1: Довжина -->
+                    <div>
+                        <label class="block text-[11px] tracking-[0.22em] uppercase font-semibold text-espresso mb-3.5">
+                            1. Довжина вашого волосся
+                        </label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="calc-length">
+                            <button type="button" data-val="short" data-mult="0.85" data-time="-0.5"
+                                class="calc-opt-length p-3.5 rounded-2xl border border-espresso/15 text-left transition-all hover:border-champagne">
+                                <span class="block text-xs font-medium">До плечей</span>
+                                <span class="block text-[10px] text-taupe mt-0.5">Каре / подовжене</span>
+                            </button>
+                            <button type="button" data-val="medium" data-mult="1.0" data-time="0"
+                                class="calc-opt-length active p-3.5 rounded-2xl border border-espresso bg-espresso text-alabaster text-left transition-all">
+                                <span class="block text-xs font-medium">До лопаток</span>
+                                <span class="block text-[10px] text-champagneLight mt-0.5">Середня довжина</span>
+                            </button>
+                            <button type="button" data-val="long" data-mult="1.2" data-time="0.5"
+                                class="calc-opt-length p-3.5 rounded-2xl border border-espresso/15 text-left transition-all hover:border-champagne">
+                                <span class="block text-xs font-medium">Нижче лопаток</span>
+                                <span class="block text-[10px] text-taupe mt-0.5">Довге волосся</span>
+                            </button>
+                            <button type="button" data-val="extralong" data-mult="1.38" data-time="1.0"
+                                class="calc-opt-length p-3.5 rounded-2xl border border-espresso/15 text-left transition-all hover:border-champagne">
+                                <span class="block text-xs font-medium">Екстра / Густе</span>
+                                <span class="block text-[10px] text-taupe mt-0.5">До талії або дуже густе</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Крок 2: База / Історія волосся -->
+                    <div>
+                        <label class="block text-[11px] tracking-[0.22em] uppercase font-semibold text-espresso mb-3.5">
+                            2. Поточний стан та історія волосся
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="calc-history">
+                            <button type="button" data-val="natural" data-add="0" data-time="0"
+                                class="calc-opt-history active p-4 rounded-2xl border border-espresso bg-espresso text-alabaster text-left transition-all">
+                                <span class="block text-xs font-medium">Натуральне</span>
+                                <span class="block text-[10px] text-champagneLight mt-1">Раніше не фарбоване</span>
+                            </button>
+                            <button type="button" data-val="colored" data-add="400" data-time="0.5"
+                                class="calc-opt-history p-4 rounded-2xl border border-espresso/15 text-left transition-all hover:border-champagne">
+                                <span class="block text-xs font-medium">Раніше фарбоване</span>
+                                <span class="block text-[10px] text-taupe mt-1">Блонд, мелірування, тон</span>
+                            </button>
+                            <button type="button" data-val="dark" data-add="1100" data-time="1.5"
+                                class="calc-opt-history p-4 rounded-2xl border border-espresso/15 text-left transition-all hover:border-champagne">
+                                <span class="block text-xs font-medium">Вихід з темного</span>
+                                <span class="block text-[10px] text-taupe mt-1">Чорний, каштан, хна</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Крок 3: Бажана техніка -->
+                    <div>
+                        <label class="block text-[11px] tracking-[0.22em] uppercase font-semibold text-espresso mb-3.5">
+                            3. Бажана техніка або процедура
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="calc-tech">
+                            <button type="button" data-val="AirTouch / HandTouch" data-base="4300" data-basetime="4.5"
+                                class="calc-opt-tech active p-4 rounded-2xl border border-espresso bg-espresso text-alabaster text-left transition-all">
+                                <span class="block text-xs font-medium">AirTouch / HandTouch</span>
+                                <span class="block text-[10px] text-champagneLight mt-1">Плавна розтяжка, корекція раз на 6 міс.</span>
+                            </button>
+                            <button type="button" data-val="Шатуш / Балаяж" data-base="3900" data-basetime="4.0"
+                                class="calc-opt-tech p-4 rounded-2xl border border-espresso/15 text-left transition-all hover:border-champagne">
+                                <span class="block text-xs font-medium">Шатуш / Балаяж</span>
+                                <span class="block text-[10px] text-taupe mt-1">Рельєфні сонячні відблиски</span>
+                            </button>
+                            <button type="button" data-val="Тотал Блонд" data-base="3300" data-basetime="3.5"
+                                class="calc-opt-tech p-4 rounded-2xl border border-espresso/15 text-left transition-all hover:border-champagne">
+                                <span class="block text-xs font-medium">Тотал Блонд</span>
+                                <span class="block text-[10px] text-taupe mt-1">Рівний чистий блонд від кореня</span>
+                            </button>
+                            <button type="button" data-val="Контуринг + Реконструкція K18" data-base="2600" data-basetime="2.5"
+                                class="calc-opt-tech p-4 rounded-2xl border border-espresso/15 text-left transition-all hover:border-champagne">
+                                <span class="block text-xs font-medium">Контуринг + Догляд K18</span>
+                                <span class="block text-[10px] text-taupe mt-1">Освіження кольору та глибокий блиск</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Права частина: Підсумкова картка розрахунку -->
+                <div class="lg:col-span-5 bg-espresso text-alabaster rounded-[1.75rem] p-7 sm:p-9 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -right-12 -bottom-12 w-48 h-48 rounded-full bg-champagne/15 blur-2xl pointer-events-none"></div>
+                    
+                    <div>
+                        <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+                            <span class="text-[10px] tracking-[0.25em] uppercase text-champagne">Ваш персональний розрахунок</span>
+                            <span class="text-[10px] tracking-widest uppercase text-taupe">Прайс 2026</span>
+                        </div>
+
+                        <p class="text-xs text-taupe uppercase tracking-wider mb-1">Орієнтовна вартість:</p>
+                        <div class="font-editorial text-4xl sm:text-5xl text-champagne font-normal mb-6" id="calc-price-display">
+                            4 100 – 4 600 ₴
+                        </div>
+
+                        <div class="space-y-3 text-xs border-t border-white/10 pt-5 mb-8">
+                            <div class="flex justify-between">
+                                <span class="text-taupe">Орієнтовний час у кріслі:</span>
+                                <span class="text-alabaster font-medium" id="calc-time-display">~ 4.5 години</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-taupe">Преміум-захист K18 / Olaplex:</span>
+                                <span class="text-champagneLight">Включено у вартість</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-taupe">Тонування та укладка браш:</span>
+                                <span class="text-champagneLight">Включено у вартість</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <button type="button" onclick="bookFromCalculator()"
+                            class="w-full py-4 rounded-full bg-champagne text-espresso text-xs font-semibold tracking-[0.2em] uppercase hover:bg-champagneLight transition-all shadow-lg">
+                            Записатись з цим розрахунком
+                        </button>
+                        <p class="text-[10px] text-taupe text-center mt-3 leading-relaxed">
+                            * Точна сума фіксується після огляду густоти волосся або фото в Direct / Telegram.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- АКТУАЛЬНИЙ ПРАЙС-ЛИСТ ЖИТОМИР 2026                                    -->
+    <!-- ===================================================================== -->
+    <section id="prices" class="scroll-mt-24 py-24 md:py-32 px-6 md:px-12 max-w-[1200px] mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 reveal-up">
+            <div>
+                <p class="text-[11px] tracking-[0.3em] uppercase text-champagne font-medium mb-3">05 / Послуги та ціни</p>
+                <h2 class="font-editorial text-4xl sm:text-5xl md:text-6xl font-light leading-tight">
+                    Актуальний прайс <span class="italic text-champagne">2026</span>
+                </h2>
+            </div>
+            <p class="text-xs text-taupe max-w-sm leading-relaxed">
+                Усі складні фарбування виконуються за системою «All Inclusive»: освітлення, преміум-захист, тонування, реконструкція ліпідного шару та салонна укладка.
+            </p>
+        </div>
+
+        <div class="divide-y divide-espresso/12 border-y border-espresso/12 reveal-up">
+            
+            <!-- Позиція 1 -->
+            <div class="py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group hover:bg-sand/30 px-4 rounded-2xl transition-colors">
+                <div class="max-w-xl">
+                    <div class="flex items-center gap-3">
+                        <h3 class="font-editorial text-2xl sm:text-3xl font-normal group-hover:text-champagne transition-colors">
+                            AirTouch / HandTouch (складне фарбування)
+                        </h3>
+                        <span class="hidden sm:inline-block px-2.5 py-0.5 rounded-full bg-champagne/15 text-champagne text-[9px] tracking-widest uppercase font-semibold">
+                            Хіт студії
+                        </span>
+                    </div>
+                    <p class="text-xs text-taupe mt-1.5 leading-relaxed">
+                        Ювелірний видув пасм феном, м’яка розтяжка від натурального кореня, тонування Redken / Wella, молекулярний догляд K18 та укладка.
+                    </p>
+                </div>
+                <div class="flex sm:flex-col items-baseline sm:items-end justify-between shrink-0">
+                    <span class="font-editorial text-2xl sm:text-3xl font-medium text-espresso">3 800 – 6 500 ₴</span>
+                    <span class="text-[11px] text-taupe tracking-wider uppercase mt-1">4 – 6 год</span>
+                </div>
+            </div>
+
+            <!-- Позиція 2 -->
+            <div class="py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group hover:bg-sand/30 px-4 rounded-2xl transition-colors">
+                <div class="max-w-xl">
+                    <h3 class="font-editorial text-2xl sm:text-3xl font-normal group-hover:text-champagne transition-colors">
+                        Шатуш / Мікромелірування / Балаяж
+                    </h3>
+                    <p class="text-xs text-taupe mt-1.5 leading-relaxed">
+                        Створення рельєфних сонячних відблисків з природним переходом глибини кольору, захист Olaplex, тонування та укладка браш.
+                    </p>
+                </div>
+                <div class="flex sm:flex-col items-baseline sm:items-end justify-between shrink-0">
+                    <span class="font-editorial text-2xl sm:text-3xl font-medium text-espresso">3 400 – 5 800 ₴</span>
+                    <span class="text-[11px] text-taupe tracking-wider uppercase mt-1">3.5 – 5 год</span>
+                </div>
+            </div>
+
+            <!-- Позиція 3 -->
+            <div class="py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group hover:bg-sand/30 px-4 rounded-2xl transition-colors">
+                <div class="max-w-xl">
+                    <h3 class="font-editorial text-2xl sm:text-3xl font-normal group-hover:text-champagne transition-colors">
+                        Тотал Блонд (корінь + тонування по довжині)
+                    </h3>
+                    <p class="text-xs text-taupe mt-1.5 leading-relaxed">
+                        Делікатне освітлення прикореневої зони (до 3 см) без стиків і смуг, нейтралізація жовтизни та живлення полотна.
+                    </p>
+                </div>
+                <div class="flex sm:flex-col items-baseline sm:items-end justify-between shrink-0">
+                    <span class="font-editorial text-2xl sm:text-3xl font-medium text-espresso">2 800 – 4 500 ₴</span>
+                    <span class="text-[11px] text-taupe tracking-wider uppercase mt-1">3 – 4 год</span>
+                </div>
+            </div>
+
+            <!-- Позиція 4 -->
+            <div class="py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group hover:bg-sand/30 px-4 rounded-2xl transition-colors">
+                <div class="max-w-xl">
+                    <h3 class="font-editorial text-2xl sm:text-3xl font-normal group-hover:text-champagne transition-colors">
+                        Контуринг біля обличчя + тонування
+                    </h3>
+                    <p class="text-xs text-taupe mt-1.5 leading-relaxed">
+                        Освіження світлих пасм у портретній зоні та оновлення відтінку по всій довжині між основними корекціями AirTouch.
+                    </p>
+                </div>
+                <div class="flex sm:flex-col items-baseline sm:items-end justify-between shrink-0">
+                    <span class="font-editorial text-2xl sm:text-3xl font-medium text-espresso">2 200 – 3 200 ₴</span>
+                    <span class="text-[11px] text-taupe tracking-wider uppercase mt-1">2 – 2.5 год</span>
+                </div>
+            </div>
+
+            <!-- Позиція 5 -->
+            <div class="py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group hover:bg-sand/30 px-4 rounded-2xl transition-colors">
+                <div class="max-w-xl">
+                    <h3 class="font-editorial text-2xl sm:text-3xl font-normal group-hover:text-champagne transition-colors">
+                        Фарбування в один тон / камуфляж сивини
+                    </h3>
+                    <p class="text-xs text-taupe mt-1.5 leading-relaxed">
+                        Багатогранні, глибокі відтінки без ефекту «перуки» та затемнення кінчиків, 100% делікатне перекриття сивини.
+                    </p>
+                </div>
+                <div class="flex sm:flex-col items-baseline sm:items-end justify-between shrink-0">
+                    <span class="font-editorial text-2xl sm:text-3xl font-medium text-espresso">1 800 – 2 900 ₴</span>
+                    <span class="text-[11px] text-taupe tracking-wider uppercase mt-1">2 год</span>
+                </div>
+            </div>
+
+            <!-- Позиція 6 -->
+            <div class="py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group hover:bg-sand/30 px-4 rounded-2xl transition-colors">
+                <div class="max-w-xl">
+                    <h3 class="font-editorial text-2xl sm:text-3xl font-normal group-hover:text-champagne transition-colors">
+                        Реконструкція волосся K18 / Olaplex / Tokio Inkarami
+                    </h3>
+                    <p class="text-xs text-taupe mt-1.5 leading-relaxed">
+                        Глибоке відновлення пошкодженого, сухого або пористого волосся на молекулярному рівні з ефектом дзеркального шовку.
+                    </p>
+                </div>
+                <div class="flex sm:flex-col items-baseline sm:items-end justify-between shrink-0">
+                    <span class="font-editorial text-2xl sm:text-3xl font-medium text-espresso">1 400 – 2 400 ₴</span>
+                    <span class="text-[11px] text-taupe tracking-wider uppercase mt-1">1.5 год</span>
+                </div>
+            </div>
+
+            <!-- Позиція 7 -->
+            <div class="py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group hover:bg-sand/30 px-4 rounded-2xl transition-colors">
+                <div class="max-w-xl">
+                    <h3 class="font-editorial text-2xl sm:text-3xl font-normal group-hover:text-champagne transition-colors">
+                        Авторська жіноча стрижка + укладка браш
+                    </h3>
+                    <p class="text-xs text-taupe mt-1.5 leading-relaxed">
+                        Оформлення рівного густого зрізу, каскад або легка текстура біля обличчя з урахуванням форми голови та типу волосся.
+                    </p>
+                </div>
+                <div class="flex sm:flex-col items-baseline sm:items-end justify-between shrink-0">
+                    <span class="font-editorial text-2xl sm:text-3xl font-medium text-espresso">850 ₴</span>
+                    <span class="text-[11px] text-taupe tracking-wider uppercase mt-1">1 год</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- АТМОСФЕРА ПРИВАТНОЇ СТУДІЇ В ЖИТОМИРІ + ВІДГУКИ КЛІЄНТОК              -->
+    <!-- ===================================================================== -->
+    <section id="studio" class="scroll-mt-24 py-24 px-6 md:px-12 bg-espresso text-alabaster">
+        <div class="max-w-[1440px] mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal-up">
+                
+                <!-- Інформація про локацію та сервіс -->
+                <div class="lg:col-span-6 space-y-6">
+                    <p class="text-[11px] tracking-[0.3em] uppercase text-champagne">06 / Приватний простір</p>
+                    <h2 class="font-editorial text-4xl sm:text-5xl md:text-6xl font-light leading-tight">
+                        Затишна студія в самому серці <span class="italic text-champagne">Житомира</span>
+                    </h2>
+                    <p class="text-sm text-taupe font-light leading-relaxed max-w-xl">
+                        Ніякого шуму великих салонів, черг і одночасного прийому трьох клієнтів. На час вашого запису студія належить лише вам: зручне ортопедичне крісло, правильне денне світло для точної оцінки відтінку, кава specialty або трав’яний чай.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                        <div class="p-5 rounded-2xl bg-white/[0.04] border border-white/10">
+                            <p class="text-[10px] tracking-[0.22em] uppercase text-champagne mb-1.5">Адреса студії</p>
+                            <p class="text-sm font-medium text-alabaster">м. Житомир, вул. Київська</p>
+                            <p class="text-xs text-taupe mt-1">Район Соборної площі (зручна парковка поруч)</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-white/[0.04] border border-white/10">
+                            <p class="text-[10px] tracking-[0.22em] uppercase text-champagne mb-1.5">Графік прийому</p>
+                            <p class="text-sm font-medium text-alabaster">Вт – Нд: 09:30 – 20:00</p>
+                            <p class="text-xs text-taupe mt-1">За попереднім записом</p>
+                        </div>
+                    </div>
+
+                    <!-- Цитата відгуку клієнтки -->
+                    <div class="p-6 rounded-2xl border border-champagne/30 bg-champagne/[0.05] mt-6">
+                        <div class="flex text-champagne text-xs mb-2">★★★★★</div>
+                        <p class="font-editorial text-xl italic text-alabaster/95 leading-relaxed">
+                            «Вперше за 5 років у Житомирі мені зробили блонд, після якого волосся розчісується пальцями навіть без кондиціонера! Пройшло вже 4 місяці, а відростання взагалі не видно.»
+                        </p>
+                        <p class="text-[11px] tracking-[0.2em] uppercase text-champagne mt-3">— Аліна К., клієнтка студії</p>
+                    </div>
+                </div>
+
+                <!-- Фото інтер'єру студії / косметики -->
+                <div class="lg:col-span-6">
+                    <div class="editorial-img-wrap rounded-[2rem] aspect-[4/3] border border-white/10 shadow-2xl">
+                        <!-- === ФОТО 11: ФОТО САЛОНА / ІНТЕР'ЄР ПРИВАТНОЇ СТУДІЇ У ЖИТОМИРІ (Фото салона.png) === -->
+                        <img 
+                            src="https://lh3.googleusercontent.com/d/1JvArC_i87rbXnceB_W2rvP7nOzdr61VN" 
+                            alt="Інтер'єр приватної студії колористики Софії Захарчук у Житомирі"
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-espresso/60 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6 flex flex-wrap gap-2">
+                            <span class="px-3.5 py-1.5 rounded-full bg-espresso/80 backdrop-blur-md text-[10px] tracking-widest uppercase text-alabaster border border-white/10">Redken Shades EQ</span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-espresso/80 backdrop-blur-md text-[10px] tracking-widest uppercase text-alabaster border border-white/10">K18 Biomimetic</span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-espresso/80 backdrop-blur-md text-[10px] tracking-widest uppercase text-alabaster border border-white/10">Wella Illumina</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ФУТЕР ТА ФІНАЛЬНИЙ ЗАКЛИК ДО ДІЇ                                      -->
+    <!-- ===================================================================== -->
+    <footer class="bg-obsidian text-alabaster pt-20 pb-10 px-6 md:px-12 border-t border-white/10">
+        <div class="max-w-[1440px] mx-auto">
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-10 pb-16 border-b border-white/10">
+                <div>
+                    <p class="text-[10px] tracking-[0.3em] uppercase text-champagne mb-3">Готові до бездоганного кольору?</p>
+                    <h2 class="font-editorial text-4xl sm:text-6xl font-light">
+                        Запишіться на безкоштовну <span class="italic text-champagne">діагностику</span>
+                    </h2>
+                </div>
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="openBookingModal()" data-cursor="ЗАПИСАТИСЬ"
+                        class="px-8 py-4 rounded-full bg-champagne text-espresso text-xs font-semibold tracking-[0.22em] uppercase hover:bg-champagneLight transition-all">
+                        Онлайн-запис
+                    </button>
+                    <a href="https://t.me/" target="_blank" rel="noopener"
+                        class="px-7 py-4 rounded-full border border-white/20 text-alabaster text-xs tracking-[0.22em] uppercase hover:border-champagne hover:text-champagne transition-all">
+                        Написати в Telegram
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-10 flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] text-taupe tracking-wider">
+                <div class="flex items-center gap-4 font-editorial text-2xl text-alabaster tracking-wider">
+                    <!-- === ЛОГОТИП (FOOTER — БЕЗ БІЛОЇ ПІДКЛАДКИ, ЗБІЛЬШЕНИЙ) === -->
+                    <img 
+                        src="https://lh3.googleusercontent.com/d/1vIEvlPEHEcYEtg-NDQmbHkrqf18zewkm" 
+                        alt="ZAKHARCHUK.HAIR" 
+                        class="brand-logo-dark"
+                    >
+                    <span>ZAKHARCHUK<span class="text-champagne">.</span>HAIR</span>
+                </div>
+                <div>
+                    © 2026 Софія Захарчук. Експертна колористика у Житомирі. Усі права захищено.
+                </div>
+                <div class="flex space-x-6 uppercase text-[10px] tracking-[0.2em]">
+                    <a href="#top" class="hover:text-champagne transition-colors">Instagram</a>
+                    <a href="#top" class="hover:text-champagne transition-colors">Telegram</a>
+                    <a href="#top" class="hover:text-champagne transition-colors">TikTok</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- МОДАЛЬНЕ ВІКНО ОНЛАЙН-ЗАПИСУ (Booking Modal)                          -->
+    <!-- ===================================================================== -->
+    <div id="booking-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 sm:p-6 bg-obsidian/80 backdrop-blur-md">
+        <div class="bg-alabaster text-espresso w-full max-w-lg rounded-[2rem] p-7 sm:p-10 relative shadow-2xl border border-espresso/10 transform transition-all">
+            <button onclick="closeBookingModal()" aria-label="Закрити"
+                class="absolute top-6 right-6 p-2.5 rounded-full border border-espresso/15 hover:border-espresso transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <!-- Форма запису -->
+            <div id="booking-form-container">
+                <p class="text-[10px] tracking-[0.28em] uppercase text-champagne font-semibold mb-2">Приватний запис • Житомир</p>
+                <h3 class="font-editorial text-3xl sm:text-4xl font-light mb-2">Забронювати час</h3>
+                <p class="text-xs text-taupe mb-6">Залиште контакти — я зв’яжусь з вами у Telegram або Viber, щоб підібрати зручне віконце.</p>
+
+                <form id="booking-form" class="space-y-4">
+                    <div>
+                        <label class="block text-[10px] tracking-[0.2em] uppercase text-espresso/80 mb-1.5">Ваше ім’я</label>
+                        <input type="text" id="client-name" required placeholder="Наприклад, Олена"
+                            class="w-full px-4 py-3.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-champagne">
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] tracking-[0.2em] uppercase text-espresso/80 mb-1.5">Телефон / Telegram (@нік)</label>
+                        <input type="text" id="client-contact" required placeholder="+38 (0__) ___ __ __ або @username"
+                            class="w-full px-4 py-3.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-champagne">
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] tracking-[0.2em] uppercase text-espresso/80 mb-1.5">Бажана послуга або розрахунок</label>
+                        <textarea id="client-service" rows="2" placeholder="AirTouch, Тотал Блонд або консультація..."
+                            class="w-full px-4 py-3 rounded-xl bg-white border border-espresso/15 text-xs leading-relaxed focus:outline-none focus:border-champagne"></textarea>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-4 rounded-full bg-espresso text-alabaster text-xs font-medium tracking-[0.22em] uppercase hover:bg-champagne hover:text-espresso transition-all shadow-lg mt-2">
+                        Надіслати заявку
+                    </button>
+                </form>
+            </div>
+
+            <!-- Екран успішного відправлення -->
+            <div id="booking-success" class="hidden text-center py-8">
+                <div class="w-16 h-16 rounded-full bg-champagne/20 text-champagne flex items-center justify-center mx-auto mb-5">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h4 class="font-editorial text-3xl font-normal mb-2">Заявку прийнято!</h4>
+                <p class="text-xs sm:text-sm text-taupe leading-relaxed mb-6">
+                    Дякую за довіру! Софія зв’яжеться з вами найближчим часом для узгодження дати та часу візиту в Житомирі.
+                </p>
+                <button onclick="closeBookingModal()" class="px-8 py-3.5 rounded-full bg-espresso text-alabaster text-xs tracking-[0.2em] uppercase">
+                    Повернутись на сайт
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LIGHTBOX ДЛЯ ПЕРЕГЛЯДУ РОБІТ ПОРТФОЛІО                                -->
+    <!-- ===================================================================== -->
+    <div id="portfolio-lightbox" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 sm:p-8 bg-obsidian/92 backdrop-blur-lg">
+        <div class="max-w-4xl w-full bg-espresso text-alabaster rounded-[2rem] overflow-hidden border border-white/10 grid grid-cols-1 md:grid-cols-12 relative shadow-2xl">
+            <button onclick="closeLightbox()" aria-label="Закрити"
+                class="absolute top-4 right-4 z-20 p-3 rounded-full bg-espresso/80 border border-white/20 text-alabaster hover:border-champagne transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <div class="md:col-span-6 aspect-[3/4] md:aspect-auto bg-obsidian">
+                <img id="lb-img" src="" alt="Детальний перегляд роботи" class="w-full h-full object-cover">
+            </div>
+
+            <div class="md:col-span-6 p-7 sm:p-10 flex flex-col justify-between">
+                <div>
+                    <span id="lb-cat" class="text-[10px] tracking-[0.28em] uppercase text-champagne">Категорія</span>
+                    <h3 id="lb-title" class="font-editorial text-3xl sm:text-4xl font-light mt-2 mb-4">Назва роботи</h3>
+                    <p id="lb-desc" class="text-xs sm:text-sm text-taupe font-light leading-relaxed mb-6">Опис формули</p>
+
+                    <div class="space-y-3 text-xs border-y border-white/10 py-5 mb-6">
+                        <div class="flex justify-between">
+                            <span class="text-taupe">Формула / Догляд:</span>
+                            <span id="lb-formula" class="text-alabaster font-medium text-right">Redken + K18</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-taupe">Тривалість:</span>
+                            <span id="lb-time" class="text-alabaster font-medium">5 годин</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-taupe">Вартість роботи:</span>
+                            <span id="lb-price" class="text-champagne font-semibold">5 200 ₴</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="lb-book-btn" class="w-full py-4 rounded-full bg-champagne text-espresso text-xs font-semibold tracking-[0.2em] uppercase hover:bg-champagneLight transition-colors">
+                    Записатись на таке фарбування
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ІНТЕРАКТИВНА ЛОГІКА (Preloader, Cursor, Slider, Calculator, Modals)   -->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. PRELOADER З ПОВІЛЬНИМ ЛІЧИЛЬНИКОМ ВІДСОТКІВ ТА КІНЕМАТОГРАФІЧНИМ ВІДКРИТТЯМ HERO
+        window.addEventListener('DOMContentLoaded', () => {
+            const counterEl = document.getElementById('preloader-counter');
+            const preloader = document.getElementById('preloader');
+            const heroElements = document.querySelectorAll('.hero-reveal, .hero-photo-reveal');
+            
+            const duration = 3200; // Повільне заповнення лічильника до підняття шторки (3.2 с)
+            const startTime = performance.now();
+
+            function updatePreloader(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                // Плавна функція уповільнення (easeOutCubic) для благородного відліку відсотків
+                const easedProgress = 1 - Math.pow(1 - progress, 3);
+                const currentPercent = Math.floor(easedProgress * 100);
+
+                counterEl.textContent = currentPercent + '%';
+
+                if (progress < 1) {
+                    requestAnimationFrame(updatePreloader);
+                } else {
+                    counterEl.textContent = '100%';
+                    // Пауза на 100%, після чого шторка повільно та плавно підіймається вгору
+                    setTimeout(() => {
+                        preloader.style.transform = 'translateY(-100%)';
+                        preloader.style.opacity = '0.96';
+                        // Синхронізована плавна поява елементів першого екрана під час підняття шторки
+                        setTimeout(() => {
+                            heroElements.forEach(el => el.classList.add('hero-visible'));
+                        }, 1150);
+                    }, 900);
+                }
+            }
+
+            requestAnimationFrame(updatePreloader);
+        });
+
+        // 5. SCROLL REVEAL АНІМАЦІЇ (IntersectionObserver)
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal-up').forEach(el => revealObserver.observe(el));
+
+        // 6. ІНТЕРАКТИВНИЙ СЛАЙДЕР ДО / ПІСЛЯ
+        const baSlider = document.getElementById('ba-slider');
+        const baBeforeWrap = document.getElementById('ba-before-wrap');
+        const baBeforeImg = document.getElementById('ba-before-img');
+        const baHandle = document.getElementById('ba-handle');
+        let isDraggingBA = false;
+
+        function syncBAImageWidth() {
+            if (baSlider && baBeforeImg) {
+                baBeforeImg.style.width = baSlider.offsetWidth + 'px';
+            }
+        }
+        window.addEventListener('resize', syncBAImageWidth);
+        window.addEventListener('load', syncBAImageWidth);
+        syncBAImageWidth();
+
+        function updateBASlider(clientX) {
+            const rect = baSlider.getBoundingClientRect();
+            let pos = ((clientX - rect.left) / rect.width) * 100;
+            pos = Math.max(5, Math.min(95, pos));
+            baBeforeWrap.style.width = pos + '%';
+            baHandle.style.left = pos + '%';
+        }
+
+        baSlider.addEventListener('mousedown', (e) => { isDraggingBA = true; updateBASlider(e.clientX); });
+        window.addEventListener('mouseup', () => { isDraggingBA = false; });
+        window.addEventListener('mousemove', (e) => { if (isDraggingBA) updateBASlider(e.clientX); });
+
+        baSlider.addEventListener('touchstart', (e) => { isDraggingBA = true; updateBASlider(e.touches[0].clientX); }, { passive: true });
+        window.addEventListener('touchend', () => { isDraggingBA = false; });
+        window.addEventListener('touchmove', (e) => { if (isDraggingBA) updateBASlider(e.touches[0].clientX); }, { passive: true });
+
+        // 7. ФІЛЬТРАЦІЯ ПОРТФОЛІО ТА LIGHTBOX
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-espresso', 'text-alabaster', 'active');
+                    b.classList.add('border', 'border-espresso/20', 'text-espresso');
+                });
+                btn.classList.add('bg-espresso', 'text-alabaster', 'active');
+                btn.classList.remove('border', 'border-espresso/20', 'text-espresso');
+
+                const filter = btn.getAttribute('data-filter');
+                portfolioItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        const portfolioData = [
+            {
+                img: 'https://lh3.googleusercontent.com/d/1QCykXzMy1VRkYYFtW4xV5WcnMIZy8022',
+                cat: 'AirTouch',
+                title: 'Nordic Pearl AirTouch',
+                desc: 'Створено плавний перехід від натурального русявого кореня до чистого перлинного блонду. Полотно захищене молекулярним комплексом K18.',
+                formula: 'Wella Blondor + Redken Shades EQ 09V/09P',
+                time: '5 годин',
+                price: '5 200 ₴'
+            },
+            {
+                img: 'https://lh3.googleusercontent.com/d/1NKscyLTHckKN6hmriIiW6vESDGFKa3u-',
+                cat: 'Тотал Блонд',
+                title: 'Creamy Silk Total Blonde',
+                desc: 'Корекція відрослого кореня з делікатним вирівнюванням фону освітлення та шовковим тонуванням у вершковий беж.',
+                formula: 'Schwarzkopf BlondeMe + Igora Vibrance',
+                time: '3.5 години',
+                price: '3 900 ₴'
+            },
+            {
+                img: 'https://lh3.googleusercontent.com/d/15ZyPM40-wrOBebFTCdPiKn05od-rpczU',
+                cat: 'Контуринг & Брюнет',
+                title: 'Espresso & Caramel Glaze',
+                desc: 'Освіження портретної зони м’якими карамельними пасмами, що підкреслюють риси обличчя, з глянсовим тонуванням довжини.',
+                formula: 'Wella Illumina Color + Olaplex №1/№2',
+                time: '2.5 години',
+                price: '2 900 ₴'
+            },
+            {
+                img: 'https://lh3.googleusercontent.com/d/1-o8vT5wOOMpuPHOACqS3I-C5gZ_Fm3uG',
+                cat: 'Шатуш / AirTouch',
+                title: 'Champagne Sand Shatush',
+                desc: 'Теплий пісочно-шампанський перелив з ефектом вигорілого на сонці волосся. Ідеальний вибір для тих, хто хоче оновлювати колір раз на пів року.',
+                formula: 'Redken Flash Lift + Shades EQ 09N/09G',
+                time: '4.5 години',
+                price: '4 600 ₴'
+            },
+            {
+                img: 'https://lh3.googleusercontent.com/d/12O1PegSo11IpUfPR1wsM0zbE7LbR_8RR',
+                cat: 'Реконструкція',
+                title: 'Liquid Glass Tokio Inkarami',
+                desc: 'Глибока 5-етапна японська реконструкція пошкодженого блонду. Повертає пружність, щільність та дзеркальний блиск.',
+                formula: 'Tokio Inkarami System + Браш укладка',
+                time: '1.5 години',
+                price: '2 100 ₴'
+            },
+            {
+                img: 'https://lh3.googleusercontent.com/d/1Qcv1hl7CjutPMVakBn_HxM47ek9Dl3g2',
+                cat: 'Контуринг & Брюнет',
+                title: 'Velvet Mocha Glossing',
+                desc: 'Глибоке тонування для брюнеток без провалювання у чорний колір. Надає волоссю доглянутого вигляду та живого переливу.',
+                formula: 'Redken Shades EQ Gloss 05N + K18',
+                time: '2 години',
+                price: '2 400 ₴'
+            }
+        ];
+
+        function openLightbox(index) {
+            const item = portfolioData[index];
+            document.getElementById('lb-img').src = item.img;
+            document.getElementById('lb-cat').textContent = item.cat;
+            document.getElementById('lb-title').textContent = item.title;
+            document.getElementById('lb-desc').textContent = item.desc;
+            document.getElementById('lb-formula').textContent = item.formula;
+            document.getElementById('lb-time').textContent = item.time;
+            document.getElementById('lb-price').textContent = item.price;
+
+            document.getElementById('lb-book-btn').onclick = () => {
+                closeLightbox();
+                openBookingModal(`Хочу фарбування як у портфоліо: "${item.title}" (${item.price})`);
+            };
+
+            const lb = document.getElementById('portfolio-lightbox');
+            lb.classList.remove('hidden');
+            lb.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const lb = document.getElementById('portfolio-lightbox');
+            lb.classList.add('hidden');
+            lb.classList.remove('flex');
+        }
+
+        // 8. ІНТЕРАКТИВНИЙ КАЛЬКУЛЯТОР ВАРТОСТІ ТА ЧАСУ
+        let calcState = {
+            lengthLabel: 'До лопаток',
+            mult: 1.0,
+            lengthTime: 0,
+            historyLabel: 'Натуральне',
+            add: 0,
+            historyTime: 0,
+            techLabel: 'AirTouch / HandTouch',
+            base: 4300,
+            baseTime: 4.5
+        };
+
+        function recalculatePrice() {
+            const rawPrice = Math.round((calcState.base * calcState.mult + calcState.add) / 100) * 100;
+            const minPrice = rawPrice - 200;
+            const maxPrice = rawPrice + 300;
+            const totalTime = Math.max(1.5, calcState.baseTime + calcState.lengthTime + calcState.historyTime);
+
+            document.getElementById('calc-price-display').textContent = 
+                `${minPrice.toLocaleString('uk-UA')} – ${maxPrice.toLocaleString('uk-UA')} ₴`;
+            document.getElementById('calc-time-display').textContent = `~ ${totalTime} год`;
+        }
+
+        function setupCalcGroup(selector, callback) {
+            const buttons = document.querySelectorAll(selector);
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    buttons.forEach(b => {
+                        b.classList.remove('active', 'border-espresso', 'bg-espresso', 'text-alabaster');
+                        b.classList.add('border-espresso/15');
+                        const sub = b.querySelector('span:nth-child(2)');
+                        if (sub) { sub.classList.remove('text-champagneLight'); sub.classList.add('text-taupe'); }
+                    });
+                    btn.classList.add('active', 'border-espresso', 'bg-espresso', 'text-alabaster');
+                    btn.classList.remove('border-espresso/15');
+                    const activeSub = btn.querySelector('span:nth-child(2)');
+                    if (activeSub) { activeSub.classList.add('text-champagneLight'); activeSub.classList.remove('text-taupe'); }
+                    
+                    callback(btn);
+                    recalculatePrice();
+                });
+            });
+        }
+
+        setupCalcGroup('.calc-opt-length', (btn) => {
+            calcState.lengthLabel = btn.querySelector('span').textContent;
+            calcState.mult = parseFloat(btn.getAttribute('data-mult'));
+            calcState.lengthTime = parseFloat(btn.getAttribute('data-time'));
+        });
+
+        setupCalcGroup('.calc-opt-history', (btn) => {
+            calcState.historyLabel = btn.querySelector('span').textContent;
+            calcState.add = parseFloat(btn.getAttribute('data-add'));
+            calcState.historyTime = parseFloat(btn.getAttribute('data-time'));
+        });
+
+        setupCalcGroup('.calc-opt-tech', (btn) => {
+            calcState.techLabel = btn.getAttribute('data-val');
+            calcState.base = parseFloat(btn.getAttribute('data-base'));
+            calcState.baseTime = parseFloat(btn.getAttribute('data-basetime'));
+        });
+
+        recalculatePrice();
+
+        function bookFromCalculator() {
+            const priceText = document.getElementById('calc-price-display').textContent;
+            const summary = `Розрахунок: ${calcState.techLabel} | Довжина: ${calcState.lengthLabel} | База: ${calcState.historyLabel} (${priceText})`;
+            openBookingModal(summary);
+        }
+
+        // 9. МОДАЛЬНЕ ВІКНО ОНЛАЙН-ЗАПИСУ
+        function openBookingModal(prefillService = '') {
+            const modal = document.getElementById('booking-modal');
+            document.getElementById('booking-form-container').classList.remove('hidden');
+            document.getElementById('booking-success').classList.add('hidden');
+            if (prefillService) {
+                document.getElementById('client-service').value = prefillService;
+            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('booking-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('booking-form-container').classList.add('hidden');
+            document.getElementById('booking-success').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
